@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: janefrey
+      POSTGRES_USER: janefrey_app
+      POSTGRES_PASSWORD: change_this_local_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - janefrey_db:/var/lib/postgresql/data
+volumes:
+  janefrey_db:
